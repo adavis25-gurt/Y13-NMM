@@ -50,13 +50,7 @@ public class Dialogue : MonoBehaviour
             t.locked = false;
         }
 
-        if (t.text.Count == 0)
-        {
-            var cursor = transform.GetChild(1).gameObject;
-            transform.GetChild(1).gameObject.SetActive(false);
-            cursor.GetComponent<RectTransform>().localPosition = new Vector3(cursor.GetComponent<RectTransform>().localPosition.x, -52, 0);
-            myText.text = ""; return;
-        }
+        if (t.text.Count == 0){myText.text = ""; return;}
 
         var spd = 24f;
         char chr = t.text[page][Mathf.Clamp(Mathf.FloorToInt(curChar), 0, t.text[page].Length - 1)];
@@ -89,6 +83,7 @@ public class Dialogue : MonoBehaviour
             nextPage();
         }
 
+        /*
         if (curChar >= t.text[page].Length && !t.locked)
         {
             transform.GetChild(1).gameObject.SetActive(true);
@@ -103,6 +98,7 @@ public class Dialogue : MonoBehaviour
             transform.GetChild(1).gameObject.SetActive(false);
             cursor.GetComponent<RectTransform>().localPosition = new Vector3(cursor.GetComponent<RectTransform>().localPosition.x, -52, 0);
         }
+        */
     }
 
     public static void scr_text(string dialogue)
