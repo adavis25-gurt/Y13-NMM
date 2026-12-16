@@ -82,23 +82,6 @@ public class Dialogue : MonoBehaviour
         {
             nextPage();
         }
-
-        /*
-        if (curChar >= t.text[page].Length && !t.locked)
-        {
-            transform.GetChild(1).gameObject.SetActive(true);
-            var cursor = transform.GetChild(1).gameObject;
-            cursor.transform.position = new Vector3(cursor.transform.position.x, cursor.transform.position.y + Function.Sine(0.02f, 10), 0);
-            cursor.GetComponent<UnityEngine.UI.Image>().sprite = prompters[page + 1 >= t.text.Count ? 1 : 0];
-            cursor.GetComponent<UnityEngine.UI.Image>().color = new Color32(169, 169, 169, 255);
-        }
-        else
-        {
-            var cursor = transform.GetChild(1).gameObject;
-            transform.GetChild(1).gameObject.SetActive(false);
-            cursor.GetComponent<RectTransform>().localPosition = new Vector3(cursor.GetComponent<RectTransform>().localPosition.x, -52, 0);
-        }
-        */
     }
 
     public static void scr_text(string dialogue)
@@ -149,6 +132,13 @@ public class Dialogue : MonoBehaviour
         for (int i = 0; i < dialogue.Length; i++)
         {
             char c = dialogue[i];
+
+            /*------------------------------------------------------------
+            
+            Sets up commands within the text
+                "/C" sets up colors, the character to the right of the command setup
+                       
+            ------------------------------------------------------------ */
 
             if (c == '/')
             {

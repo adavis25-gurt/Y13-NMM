@@ -1,0 +1,54 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Quiz : MonoBehaviour
+{
+    List<QuizQuestion> quiz_set_1 = new List<QuizQuestion>();
+    Dictionary<int, string> funfact = new Dictionary<int, string>();
+    private int qNum = 0;
+
+    Dictionary<int, string> funFacts = new Dictionary<int, string>
+    {
+        [0] = "default"
+    };
+
+    void Start()
+    {
+        addQuestion(quiz_set_1, "GENERIC QUESTION", "ANSWER", "WRONG (1)", "WRONG (2)", "WRONG (3)", "HINT");
+    }
+
+    void addQuestion(List<QuizQuestion> quiz, string questionString, string rightAnswer, string wrongAnswer1,  string wrongAnswer2, string wrongAnswer3, string hint)
+    {
+        QuizQuestion question = new QuizQuestion();
+        question.question = questionString;
+        question.answer = rightAnswer;
+        question.wrongA = wrongAnswer1;
+        question.wrongB = wrongAnswer2;
+        question.wrongC = wrongAnswer3;
+        question.hint = hint;
+        question.id = qNum;
+
+        quiz.Add(question);
+        qNum++;
+    }
+
+    string GetFunFact(int id_)
+    {
+        foreach (KeyValuePair<int, string>kvp in funfact)
+        {
+            if (kvp.Key == id_) { return funfact[kvp.Key]; }
+        }
+        return "";
+    }
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+
+    struct QuizQuestion
+    {
+        public string question, answer, wrongA, wrongB, wrongC, hint;
+        public int id;
+    }
+}
