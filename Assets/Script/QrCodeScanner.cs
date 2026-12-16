@@ -20,6 +20,16 @@ public class QrCodeScanner : MonoBehaviour
     private bool isCameraAvailable;
     private WebCamTexture cameraTexture;
 
+    private void Start()
+    {
+        SetupCamera();
+    }
+
+    private void Update()
+    {
+        UpdateCameraRender();
+    }
+
     private void SetupCamera()
     {
         WebCamDevice[] devices = WebCamTexture.devices;
