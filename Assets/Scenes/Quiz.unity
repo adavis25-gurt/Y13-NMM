@@ -956,8 +956,6 @@ GameObject:
   - component: {fileID: 651948996}
   - component: {fileID: 651948998}
   - component: {fileID: 651948997}
-  - component: {fileID: 651949000}
-  - component: {fileID: 651948999}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -1084,39 +1082,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 651948995}
   m_CullTransparentMesh: 1
---- !u!114 &651948999
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 651948995}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5887203075bcd1d47a4954af2c38871e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DialogueFX
---- !u!114 &651949000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 651948995}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 76235ccffa730d748aad8dfef9ff3a08, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Dialogue
-  myText: {fileID: 0}
-  setup: 0
-  curChar: 0
-  page: 0
-  text: []
-  locked: 0
-  chars: []
-  finished_signal: 0
-  prompters: []
 --- !u!1 &845045445
 GameObject:
   m_ObjectHideFlags: 0
@@ -1415,6 +1380,7 @@ GameObject:
   - component: {fileID: 919141488}
   - component: {fileID: 919141491}
   - component: {fileID: 919141490}
+  - component: {fileID: 919141492}
   - component: {fileID: 919141489}
   m_Layer: 5
   m_Name: Text (TMP)
@@ -1554,6 +1520,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 919141487}
   m_CullTransparentMesh: 1
+--- !u!114 &919141492
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 919141487}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76235ccffa730d748aad8dfef9ff3a08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dialogue
+  myText: {fileID: 919141490}
+  setup: 0
+  curChar: 0
+  page: 0
+  text: []
+  locked: 0
+  chars: []
+  finished_signal: 0
+  prompters: []
 --- !u!1 &981314082
 GameObject:
   m_ObjectHideFlags: 0
@@ -1814,10 +1801,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 2569, y: 1440}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
