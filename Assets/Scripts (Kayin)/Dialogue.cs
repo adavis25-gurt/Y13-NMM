@@ -15,7 +15,7 @@ public class Dialogue : MonoBehaviour
 
     [HideInInspector] public List<string> text = new List<String>();
     [HideInInspector] public bool locked;
-    [HideInInspector] List<CharacterProperties> chars = new List<CharacterProperties>();
+    [HideInInspector] public List<CharacterProperties> chars = new List<CharacterProperties>();
 
     public bool finished_signal = false;
     public Sprite[] prompters;
@@ -193,7 +193,8 @@ public class Dialogue : MonoBehaviour
         Dialogue.instance.chars.Add(newChar);
     }
 
-    struct CharacterProperties
+    [Serializable]
+    public struct CharacterProperties
     {
         public Color32 color;
         public bool shake, wave;
