@@ -21,10 +21,7 @@ public class QrCodeScanner : MonoBehaviour
     private bool isCameraAvailable;
     private WebCamTexture cameraTexture;
 
-    private void OnEnable()
-    {
-        SceneSwitcher.Instance.sceneLoaded.AddListener(testargs);
-    }
+    const string QuizScene = "Quiz";
 
     private void Start()
     {
@@ -34,11 +31,6 @@ public class QrCodeScanner : MonoBehaviour
     private void onSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         SetupCamera();
-    }
-
-    void testargs(string argv)
-    {
-        print(argv);
     }
 
     private void Update()
@@ -94,7 +86,7 @@ public class QrCodeScanner : MonoBehaviour
             Result result = barcodeReader.Decode(cameraTexture.GetPixels32(), cameraTexture.width, cameraTexture.height);
             if (result != null)
             {
-                textOut.text = result.Text;
+                SceneSwitcher.Instance.SwitchScene(QuizScene, result.Text);
             }
             else
             {
