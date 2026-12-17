@@ -15,6 +15,7 @@ public class Quiz : MonoBehaviour
     void Start()
     {
         addQuestion(quiz_set_1, "GENERIC QUESTION", "ANSWER", "WRONG (1)", "WRONG (2)", "WRONG (3)", "HINT");
+        SceneSwitcher.Instance.sceneLoaded.AddListener(onSceneSwitched);
     }
 
     void addQuestion(List<QuizQuestion> quiz, string questionString, string rightAnswer, string wrongAnswer1,  string wrongAnswer2, string wrongAnswer3, string hint)
@@ -40,10 +41,10 @@ public class Quiz : MonoBehaviour
         }
         return "";
     }
-    // Update is called once per frame
-    void Update()
+
+    void onSceneSwitched(string argv)
     {
-        
+        // Do whatever here
     }
 
     struct QuizQuestion
