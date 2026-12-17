@@ -1,15 +1,7 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Net.Sockets;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using UnityEngine.UI;
-using static System.Net.Mime.MediaTypeNames;
-using static UnityEngine.Audio.GeneratorInstance;
-using static UnityEngine.EventSystems.EventTrigger;
 
 public class Dialogue : MonoBehaviour
 {
@@ -22,10 +14,8 @@ public class Dialogue : MonoBehaviour
     public static Dialogue instance;
 
     [HideInInspector] public List<string> text = new List<String>();
-    [HideInInspector] public List<Color32> t_color = new List<Color32>();
-    [HideInInspector] public List<bool> t_shake = new List<bool>();
-    [HideInInspector] public List<bool> t_wave = new List<bool>();
     [HideInInspector] public bool locked;
+    [HideInInspector] public List<CharacterProperties> chars = new List<CharacterProperties>();
 
     public bool finished_signal = false;
     public Sprite[] prompters;
@@ -37,11 +27,9 @@ public class Dialogue : MonoBehaviour
         Text_refresh();
     }
 
-    // Update is called once per frame
     void Update()
     {
         var t = Dialogue.instance;
-
         if (t.setup)
         {
             page = 0;
@@ -49,33 +37,20 @@ public class Dialogue : MonoBehaviour
             setup = false;
             t.locked = false;
         }
-
         if (t.text.Count == 0){myText.text = ""; return;}
 
         var spd = 24f;
         char chr = t.text[page][Mathf.Clamp(Mathf.FloorToInt(curChar), 0, t.text[page].Length - 1)];
-
-        switch (chr)
+        switch (chr) //Makes the dialogue play slower when a grammatical character happens
         {
-            case '.':
-                spd = 6f;
-                break;
-            case ',':
-                spd = 12f;
-                break;
-            case '!':
-                spd = 6f;
-                break;
-            case ':':
-                spd = 6f;
-                break;
-            default:
-                spd = 24f;
-                break;
+            case '.': spd = 6f; break;
+            case ',': spd = 12f; break;
+            case '!': spd = 6f; break;
+            case ':': spd = 6f; break;
+            default: spd = 24f; break;
         }
         curChar += spd * Time.deltaTime;
         curChar = Mathf.Clamp(curChar, 0, t.text[page].Length);
-
         myText.text = t.text[page];
 
         if (Input.GetKeyDown(KeyCode.Space)) //!!! CHANGE THIS!
@@ -121,9 +96,7 @@ public class Dialogue : MonoBehaviour
         var t = Dialogue.instance;
 
         int n = 0;
-        t.t_color.Clear();
-        t.t_shake.Clear();
-        t.t_wave.Clear();
+        t.Text_refresh(false);
 
         Color32 openCol = new Color32(255, 255, 255, 255);
         bool openShake = false;
@@ -137,6 +110,16 @@ public class Dialogue : MonoBehaviour
             
             Sets up commands within the text
                 "/C" sets up colors, the character to the right of the command setup
+                    "w" sets the color to WHITE
+                    "r" sets the color to RED
+                    "g" sets the color to GREEN
+                    "b" sets the color to BLUE
+                    "y" sets the color to YELLOW
+                    "G" sets the color to GREY
+                "/S" sets character shake ON and OFF
+                "/W" sets character wave ON and OFF
+                "/X" turns off every effect and sets the current color to white
+                "/L" locks the text meaning the user can't reach the next page by confirming
                        
             ------------------------------------------------------------ */
 
@@ -183,18 +166,14 @@ public class Dialogue : MonoBehaviour
                         break;
                 }
             }
-            t.t_color.Add(openCol);
-            t.t_shake.Add(openShake);
-            t.t_wave.Add(openWave);
+            t.addCharacter(openCol, openShake, openWave);
         }
     }
 
     public void Text_refresh(bool refreshAll = true)
     {
         Dialogue.instance.text.Clear();
-        Dialogue.instance.t_color.Clear();
-        Dialogue.instance.t_shake.Clear();
-        Dialogue.instance.t_wave.Clear();
+        Dialogue.instance.chars.Clear();
 
         if (refreshAll)
         {
@@ -202,5 +181,22 @@ public class Dialogue : MonoBehaviour
             Dialogue.instance.locked = false;
             Dialogue.instance.finished_signal = false;
         }
+    }
+
+    void addCharacter(Color32 col, bool shake, bool wave)
+    {
+        CharacterProperties newChar = new CharacterProperties();
+        newChar.color = col;
+        newChar.shake = shake;
+        newChar.wave = wave;
+
+        Dialogue.instance.chars.Add(newChar);
+    }
+
+    [Serializable]
+    public struct CharacterProperties
+    {
+        public Color32 color;
+        public bool shake, wave;
     }
 }
