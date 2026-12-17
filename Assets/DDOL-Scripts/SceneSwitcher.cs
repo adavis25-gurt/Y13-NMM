@@ -6,14 +6,40 @@ public class SceneSwitcher : MonoBehaviour
 {
     public static SceneSwitcher Instance { get; private set; }
 
-    public UnityEvent<string> sceneLoaded;
+    [HideInInspector] public UnityEvent<string> sceneLoaded;
+
+    string pendingArgv;
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+        SceneManager.sceneLoaded += onSceneLoaded;
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            SceneManager.sceneLoaded -= onSceneLoaded;
+            Instance = null;
+        }
+    }
 
     public void SwitchScene(string SceneName, string argv)
     {
-        Scene scene = SceneManager.GetSceneByName(SceneName);
-        if (!scene.IsValid()) { return; }
+        pendingArgv = argv;
+        SceneManager.LoadScene(SceneName);
+    }
 
-        SceneManager.LoadScene(scene.name);
-        sceneLoaded.Invoke(argv);
+    public void onSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        sceneLoaded?.Invoke(pendingArgv);
     }
 }

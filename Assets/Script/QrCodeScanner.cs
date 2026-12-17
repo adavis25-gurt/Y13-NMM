@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using ZXing;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class QrCodeScanner : MonoBehaviour
 {
@@ -20,9 +21,24 @@ public class QrCodeScanner : MonoBehaviour
     private bool isCameraAvailable;
     private WebCamTexture cameraTexture;
 
+    private void OnEnable()
+    {
+        SceneSwitcher.Instance.sceneLoaded.AddListener(testargs);
+    }
+
     private void Start()
     {
+        SceneManager.sceneLoaded += onSceneLoaded;
+    }
+
+    private void onSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
         SetupCamera();
+    }
+
+    void testargs(string argv)
+    {
+        print(argv);
     }
 
     private void Update()

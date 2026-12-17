@@ -12,10 +12,14 @@ public class Quiz : MonoBehaviour
         [0] = "default"
     };
 
+    private void OnEnable()
+    {
+        SceneSwitcher.Instance.sceneLoaded.AddListener(onSceneSwitched);
+    }
+
     void Start()
     {
         addQuestion(quiz_set_1, "GENERIC QUESTION", "ANSWER", "WRONG (1)", "WRONG (2)", "WRONG (3)", "HINT");
-        SceneSwitcher.Instance.sceneLoaded.AddListener(onSceneSwitched);
     }
 
     void addQuestion(List<QuizQuestion> quiz, string questionString, string rightAnswer, string wrongAnswer1,  string wrongAnswer2, string wrongAnswer3, string hint)
