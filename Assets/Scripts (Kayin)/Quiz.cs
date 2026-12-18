@@ -48,7 +48,8 @@ public class Quiz : MonoBehaviour
 
     void onSceneSwitched(string argv)
     {
-        // Do whatever here
+        print(argv); //MAKE DIALOGUE TEXT BE ARGV TO TEST ON PHONE
+        Dialogue.scr_text(argv);
     }
 
     struct QuizQuestion

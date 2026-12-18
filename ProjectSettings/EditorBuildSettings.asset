@@ -6,7 +6,13 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Main Menu.unity
+    guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
     path: Assets/Scenes/QRScanner.unity
     guid: 627f3037b5aa982458e1ebee53837a2d
+  - enabled: 1
+    path: Assets/Scenes/Quiz.unity
+    guid: 45510a12136ed2e4ca34c8c4652c4837
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
