@@ -25,11 +25,6 @@ public class QrCodeScanner : MonoBehaviour
 
     private void Start()
     {
-        SceneManager.sceneLoaded += onSceneLoaded;
-    }
-
-    private void onSceneLoaded(Scene scene, LoadSceneMode mode)
-    {
         SetupCamera();
     }
 
